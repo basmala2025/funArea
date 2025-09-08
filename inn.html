@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Rating System</title>
+    <style>
+        .stars {
+            display: inline-block;
+            cursor: pointer;
+            text-decoration: none;
+            color: #d5d5d5;
+            margin-right: 5px;
+        }
+
+        .stars:hover,
+        .stars:hover ~ .stars {
+            color: #FFD700; /* Gold */
+        }
+    </style>
+</head>
+<body>
+    <div>
+        Rate this:
+        <span class="stars" data-rating="1">★</span>
+        <span class="stars" data-rating="2">★</span>
+        <span class="stars" data-rating="3">★</span>
+        <span class="stars" data-rating="4">★</span>
+        <span class="stars" data-rating="5">★</span>
+    </div>
+
+    <script>
+        const stars = document.querySelectorAll(".stars");
+
+        stars.forEach(star => {
+            star.addEventListener("click", function() {
+                let rating = this.getAttribute("data-rating");
+                alert("You rated this: " + rating + " stars");
+                highlightStars(rating);
+            });
+        });
+
+        function highlightStars(rating) {
+            stars.forEach(star => {
+                if(star.getAttribute("data-rating") <= rating) {
+                    star.style.color = "#FFD700";
+                } else {
+                    star.style.color = "#d5d5d5";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
